@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Smart Event Management Dashboard</title>
   <link rel="stylesheet" href="style.css"/>
+  <script>
+    (function(){
+      var THEME_KEY = 'smart_theme';
+      var AUTH_KEY = 'smart_auth';
+      try {
+        var saved = localStorage.getItem(THEME_KEY) || 'light';
+        document.documentElement.setAttribute('data-theme', saved);
+      } catch(e){}
+      if (!localStorage.getItem(AUTH_KEY)) {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
 </head>
 <body class="blobs">
   <header id="home">
@@ -19,6 +32,7 @@
           <li><a class="nav-link" href="#events">Events</a></li>
           <li><a class="nav-link" href="#spotlight">Spotlight</a></li>
           <li><a class="nav-link" href="#about">About</a></li>
+          <li><a class="nav-link" href="login.html">Login</a></li>
         </ul>
       </nav>
       <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
